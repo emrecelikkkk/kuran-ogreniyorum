@@ -1,4 +1,4 @@
-const V='kuran-470ec627af',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='kuran-3b1c18f76a',F=['./','index.html','kuran.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 // "kuran-ses" (dinlenen tilavetler) sürüm değişince silinmez. Aynı alan adındaki başka uygulamalara dokunma.
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^kuran-[0-9a-f]{10}$/.test(x)&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
