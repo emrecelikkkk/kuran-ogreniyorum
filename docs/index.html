@@ -50,7 +50,8 @@ svg .dolu{fill:currentColor;stroke:none}
 .sira{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--kart);border-top:1px solid var(--cizgi);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-nav button{flex:1;max-width:130px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;color:var(--soluk);border-radius:14px}
+nav button{flex:1;max-width:120px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;color:var(--soluk);border-radius:14px}
+@media(max-width:430px){nav{padding-inline:3px}nav button{font-size:13.5px}}
 nav button[aria-current=page]{color:var(--ana);font-weight:700;background:var(--vurgu)}
 [data-tema=gece] nav button[aria-current=page]{color:var(--altin)}
 /* harfler */
@@ -109,6 +110,17 @@ section{margin-top:24px}section>h3{margin-bottom:10px}
 .ezber .btn{flex:1 1 130px}
 .noktalar{display:flex;gap:4px;margin:4px 0 14px}.noktalar button{flex:1;height:32px;position:relative}.noktalar button::after{content:'';position:absolute;inset:12px 0;border-radius:4px;background:var(--cizgi)}
 .noktalar .bitti::after{background:var(--ana)}.noktalar .su::after{outline:2.5px solid var(--altin);outline-offset:1px}
+/* vakitler */
+.vakit .ezan{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #ffffff33;margin-top:14px;padding-top:12px}
+.anahtar{width:58px;height:34px;border-radius:17px;border:2px solid currentColor;position:relative;flex:none}.anahtar::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:currentColor}
+.anahtar[aria-checked=true]{background:var(--ana-ust);border-color:var(--ana-ust)}.anahtar[aria-checked=true]::after{left:28px;background:#0f4d3c}
+.tablo{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums;font-size:14.5px;text-align:center}
+.tablo th{font-weight:700;padding:8px 1px;border-bottom:2px solid var(--altin);font-size:13.5px}.tablo td{padding:8px 1px;border-bottom:1px solid var(--cizgi)}.tablo td:first-child,.tablo th:first-child{text-align:start;white-space:nowrap}
+.tablo .bugun td{background:var(--vurgu);font-weight:700}
+.pusula{display:block;width:230px;height:230px;margin:12px auto}.pusula text{font:700 17px 'Alegreya Sans',sans-serif;text-anchor:middle;fill:var(--ink)}
+.zik{display:grid;place-items:center;width:230px;height:230px;border-radius:50%;margin:14px auto;background:var(--ana);color:var(--ana-ust);user-select:none;-webkit-user-select:none;align-content:center;box-shadow:0 0 0 7px var(--kart),0 0 0 9px var(--altin)}
+.zik:active{filter:brightness(1.15)}.zik .ar{font-size:28px;line-height:64px;height:62px}.zik b{font:700 60px/1 Alegreya,serif;font-variant-numeric:lining-nums}
+.mini{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;min-height:56px;padding:8px 18px;border-radius:16px;background:var(--kart);border:1px solid var(--cizgi);font-weight:700}
 /* mushaf */
 .mushaf{background:var(--kart);border:1px solid var(--altin);outline:1px solid var(--cizgi);outline-offset:3px;border-radius:10px;padding:10px 16px 16px;margin-top:6px;touch-action:pan-y}
 .mushaf .metin{line-height:2.25;text-align:justify;text-align-last:center}
@@ -164,7 +176,7 @@ const SEMS_METIN="وَٱلشَّمْسِ وَضُحَىٰهَا";
 'use strict';
 const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
 const IK={geri:'<path d="M15 5l-7 7 7 7"/>',cal:'<path class="dolu" d="M8 5v14l11-7z"/>',dur:'<path class="dolu" d="M7 6h4v12H7zM13 6h4v12h-4z"/>',ses:'<path d="M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/>',ay:'<path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/>',gunes:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/>',
-harf:'<path d="M12 4v16M5 17c-2-4 0-6 0-6M19 11c1 5-2 7-5 6"/>',tec:'<path d="M12 21C8 19 5 15 5 11a7 7 0 0114 0c0 4-3 8-7 10zM9 11h6"/>',sure:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',kur:'<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M12 7.500l1 1.600 1.900.4-1.300 1.400.2 1.900-1.800-.8-1.800.8.2-1.900L9.100 9.500l1.900-.4z"/>',sol:'<path d="M15 5l-7 7 7 7"/>',sag:'<path d="M9 5l7 7-7 7"/>',iler:'<path d="M5 20V12M12 20V5M19 20V9"/>'};
+harf:'<path d="M12 4v16M5 17c-2-4 0-6 0-6M19 11c1 5-2 7-5 6"/>',tec:'<path d="M12 21C8 19 5 15 5 11a7 7 0 0114 0c0 4-3 8-7 10zM9 11h6"/>',sure:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',kur:'<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M12 7.500l1 1.600 1.900.4-1.300 1.400.2 1.900-1.800-.8-1.800.8.2-1.900L9.100 9.500l1.900-.4z"/>',sol:'<path d="M15 5l-7 7 7 7"/>',sag:'<path d="M9 5l7 7-7 7"/>',vak:'<path d="M4 21V12c0-4 8-4 8-9 0 5 8 5 8 9v9zM10 21v-4a2 2 0 014 0v4"/>',iler:'<path d="M5 20V12M12 20V5M19 20V9"/>'};
 const ik=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 
 /* ---------- Harfler: [harf, ad, bağlanır mı, bölge 0-8, mahreç, sessiz okunuş, ünlüler e/i/ü, örnek kelime] ---------- */
@@ -226,7 +238,7 @@ const TECVID=[
 ['gunne','Şeddeli nun ve mim','Şeddeli nun (نّ) ve mim (مّ) genizden, yaklaşık 1,5 elif tutularak okunur.','gunne',114,1,null,'ghunnah']];
 
 /* ---------- Kayıt ---------- */
-const KEY='kuran-ogren-v1';let S={h:{},t:{},a:{},renk:1,tema:null,yer:null,sayfa:0,punto:27};
+const KEY='kuran-ogren-v1';let S={h:{},t:{},a:{},renk:1,tema:null,yer:null,sayfa:0,punto:27,ezan:0,z:{i:0,n:0}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')for(const k in S)if(o[k]!=null)S[k]=o[k]}catch{}
 const kaydet=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('İlerleme kaydedilemedi: tarayıcı depolamaya izin vermiyor.')}};
 const cevir=(o,k)=>{o[k]?delete o[k]:o[k]=1;kaydet();return !!o[k]};
@@ -289,7 +301,7 @@ const BESMELE=SURELER[0][2][0][0];
 const sureBul=n=>SURELER.find(s=>s[0]===n);
 
 /* ---------- Kabuk ---------- */
-const SEK=[['elifba','Elif-Bâ','harf'],['tecvid','Tecvid','tec'],['sureler','Sureler','sure'],['kuran','Kur’an','kur'],['ilerleme','İlerleme','iler']];
+const SEK=[['elifba','Elif-Bâ','harf'],['tecvid','Tecvid','tec'],['sureler','Sureler','sure'],['kuran','Kur’an','kur'],['vakitler','Vakitler','vak'],['ilerleme','İlerleme','iler']];
 $('#nav').innerHTML=SEK.map(s=>`<button data-git="${s[0]}">${ik(s[2])}${s[1]}</button>`).join('');
 const temaUygula=()=>{const g=S.tema?S.tema==='gece':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.tema=g?'gece':'gunduz';$('meta[name=theme-color]').content=g?'#07120e':'#f4ead2';return g};
 temaUygula();
@@ -395,29 +407,31 @@ function vakitler(d,lat,lon){const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.
 window.__vakitler=vakitler;
 /* şehir listesi Türkiye saatinde, konum ise cihazın saat diliminde gösterilir */
 const saatYaz=(d,tz)=>d?d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:tz}):'–';
-function vakitKart(){const k=$('#vakit');if(!k)return;const y=S.yer||['İstanbul',41.01,28.95],tz=y[0]==='Konumum'?undefined:'Europe/Istanbul';const simdi=new Date();
- const [Y,M,G]=simdi.toLocaleDateString('en-CA',{timeZone:tz}).split('-').map(Number);
- const v=vakitler(new Date(Y,M-1,G),y[1],y[2]);let s=v.findIndex(x=>x[1]&&x[1]>simdi),hedef=s<0?vakitler(new Date(Y,M-1,G+1),y[1],y[2])[0]:v[s];if(s<0)s=0;
- const dk=hedef[1]?Math.max(1,Math.ceil((hedef[1]-simdi)/6e4)):0,kal=(dk>=60?Math.floor(dk/60)+' sa ':'')+dk%60+' dk';
- $('h2',k).textContent=hedef[1]?`${hedef[0]} vaktine ${kal}`:'Ezan vakti';
- $('dl',k).innerHTML=v.map((x,i)=>`<div class="${i===s?'sonraki':''}"><dt>${x[0]}</dt><dd>${saatYaz(x[1],tz)}</dd></div>`).join('')}
-setInterval(vakitKart,2e4);
+const yerim=()=>{const y=S.yer||['İstanbul',41.01,28.95];return{y,tz:y[0]==='Konumum'?undefined:'Europe/Istanbul'}};
+const gunVakti=k=>{const{y,tz}=yerim(),[Y,M,G]=new Date().toLocaleDateString('en-CA',{timeZone:tz}).split('-').map(Number),d=new Date(Y,M-1,G+k);return{d,v:vakitler(d,y[1],y[2])}};
+function vakitKart(){const simdi=new Date(),{tz}=yerim(),v=gunVakti(0).v;let s=v.findIndex(x=>x[1]&&x[1]>simdi),hedef=s<0?gunVakti(1).v[0]:v[s];if(s<0)s=0;
+ ezanBak(simdi,v);
+ const dk=hedef[1]?Math.max(1,Math.ceil((hedef[1]-simdi)/6e4)):0,kal=(dk>=60?Math.floor(dk/60)+' sa ':'')+dk%60+' dk',yz=hedef[1]?`${hedef[0]} vaktine ${kal}`:'Ezan vakti';
+ const m=$('#vmini');if(m)m.textContent=yz;const k=$('#vakit');if(!k)return;
+ $('h2',k).textContent=yz;$('dl',k).innerHTML=v.map((x,i)=>`<div class="${i===s?'sonraki':''}"><dt>${x[0]}</dt><dd>${saatYaz(x[1],tz)}</dd></div>`).join('')}
+/* uygulama açıkken vakit girince ezan okur; aynı vakit iki kez okunmaz */
+const EZAN='https://cdn.aladhan.com/audio/adhans/a1.mp3';let sonBak=Date.now();
+const ezanCal=()=>basla($('#ezdin'),j=>cal(EZAN,j));
+function ezanBak(simdi,v){const once=sonBak;sonBak=+simdi;if(!S.ezan||simdi-once>12e4)return;
+ const x=v.find((x,i)=>i!==1&&x[1]&&+x[1]>once&&+x[1]<=+simdi);if(x){toast(x[0]==='İmsak'?'İmsak vakti girdi.':x[0]+' vakti girdi.');ezanCal()}}
+setInterval(vakitKart,1e4);
 
 function ilerleme(){const n=sayim(),yz=Math.round((n.h/28+n.t/TECVID.length+n.a/TOP)/3*100);bas('Kur’an Öğreniyorum','');
  /* sekiz köşeli yıldız */
  const ps=[];for(let i=0;i<16;i++){const r=i%2?79:102,t=-Math.PI/2+i*Math.PI/8;ps.push((108+r*Math.cos(t)).toFixed(1)+' '+(108+r*Math.sin(t)).toFixed(1))}
- const d='M'+ps.join('L')+'Z',secili=S.yer?S.yer[0]:'İstanbul';
+ const d='M'+ps.join('L')+'Z';
  const hn=HARF.findIndex(h=>!S.h[h[0]])+1;
  $('#ana').innerHTML=`<div class="yildiz" role="img" aria-label="Toplam ilerleme yüzde ${yz}"><svg viewBox="0 0 216 216"><path class="y0" d="${d}"/><path class="y1" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="${100-yz}" ${yz?'':'style="stroke:none"'} d="${d}"/></svg><b>%${yz}</b></div>
  <div class="uclu"><button data-git="elifba"><b>${n.h}/28</b><small>harf</small></button><button data-git="tecvid"><b>${n.t}/${TECVID.length}</b><small>tecvid kuralı</small></button><button data-git="sureler"><b>${n.s}/${SURELER.length}</b><small>sure ezberi</small></button></div>
  ${hn?`<button class="btn ana" style="width:100%;margin-top:12px" data-git="harf-${hn}">${n.h?'Kaldığın yerden devam et':'İlk harfle başla'}</button>`:''}
- <div class="kart vakit" id="vakit"><div class="ust"><h2></h2><select id="il" aria-label="Şehir seç"><option value="konum">Konumum</option>${ILLER.map(x=>`<option ${x[0]===secili?'selected':''}>${x[0]}</option>`).join('')}</select></div><dl></dl><p>Diyanet ölçülerine göre hesaplanır, birkaç dakika fark olabilir.</p></div>
- <footer><details><summary>Kaynaklar</summary><p>Kur’an metni: <a href="https://tanzil.net">Tanzil Project</a> (Uthmani 1.1, CC BY 3.0). Tecvid işaretleri: <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC BY 4.0). Meal: Diyanet Vakfı. Okunuş ve meal verisi: <a href="https://github.com/fawazahmed0/quran-api">quran-api</a>. Tilavet: Mahmud Halil el-Husarî, <a href="https://everyayah.com">EveryAyah</a>. Kelime sesleri: <a href="https://quran.com">Quran.com</a>. Harf adları: razunatmohammed88-cyber/arabic-alphabet-audio (MIT). Hece sesleri: Yanbu’ul Qur’an Menawan öğrencileri, <a href="https://huggingface.co/datasets/Reinjin/Pelafalan_Huruf_Hijaiyah">Pelafalan Huruf Hijaiyah</a> (AFL-3.0). Yazı tipleri: Amiri Quran ve Alegreya (OFL).</p></details>
+ <button class="mini" data-git="vakitler"><span id="vmini"></span><span class="soluk">Ezan vakitleri</span></button>
+ <footer><details><summary>Kaynaklar</summary><p>Kur’an metni: <a href="https://tanzil.net">Tanzil Project</a> (Uthmani 1.1, CC BY 3.0). Tecvid işaretleri: <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC BY 4.0). Meal: Diyanet Vakfı. Okunuş ve meal verisi: <a href="https://github.com/fawazahmed0/quran-api">quran-api</a>. Tilavet: Mahmud Halil el-Husarî, <a href="https://everyayah.com">EveryAyah</a>. Kelime sesleri: <a href="https://quran.com">Quran.com</a>. Harf adları: razunatmohammed88-cyber/arabic-alphabet-audio (MIT). Hece sesleri: Yanbu’ul Qur’an Menawan öğrencileri, <a href="https://huggingface.co/datasets/Reinjin/Pelafalan_Huruf_Hijaiyah">Pelafalan Huruf Hijaiyah</a> (AFL-3.0). Ezan: Ahmed en-Nefîs, <a href="https://aladhan.com">AlAdhan</a>. Yazı tipleri: Amiri Quran ve Alegreya (OFL).</p></details>
  <p>Latin harfli okunuş yalnızca yardımcıdır; doğru telaffuz için bir hocadan dinleyerek öğrenmek esastır.</p></footer>`;
- const il=$('#il');if(secili==='Konumum')il.value='konum';
- il.onchange=()=>{if(il.value!=='konum'){const x=ILLER.find(x=>x[0]===il.value);S.yer=x;kaydet();vakitKart();return}
-  const eski=()=>{il.value=S.yer&&S.yer[0]!=='Konumum'?S.yer[0]:S.yer?'konum':'İstanbul';toast('Konum alınamadı. Listeden şehrini seçebilirsin.')};
-  if(!navigator.geolocation)return eski();navigator.geolocation.getCurrentPosition(p=>{S.yer=['Konumum',+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];kaydet();vakitKart()},eski,{timeout:12e3,maximumAge:36e5})};
  vakitKart()}
 
 /* ---------- Kur'an: 604 sayfalık mushaf düzeni ---------- */
@@ -455,8 +469,49 @@ async function sayfaAc(n,sure){let d;try{d=await mushafYukle()}catch{return kura
  let x0,y0;$('#mus').ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};$('#mus').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>70&&Math.abs(dy)<50)cv(n+(dx>0?1:-1))};
  secili=null;goster();if(sure){const e=$('#s'+sure);if(e&&$('#mus').firstElementChild!==e)scrollTo(0,scrollY+e.getBoundingClientRect().top-12);secili=d.ilk[sure-1]}}
 
-function ciz(){durdur();const h=location.hash.slice(1)||'ilerleme',[a,b,c]=h.split('-'),n=+b;let t=a;
- if(a==='harf'&&HARF[n-1]){harf(n);t='elifba'}else if(a==='sure'&&sureBul(n)){sure(n);t='sureler'}else if(a==='sayfa'&&n>=1&&n<=604){sayfaAc(n,+c);t='kuran'}else if(a==='kuran')kuran();else if(a==='elifba')elifba();else if(a==='tecvid')tecvid();else if(a==='sureler')sureler();else{ilerleme();t='ilerleme'}
+/* ---------- Vakitler sekmesi ---------- */
+const kible=(la,lo)=>{const R=Math.PI/180,a=21.4225*R,d=(39.8262-lo)*R;return(Math.atan2(Math.sin(d),Math.cos(la*R)*Math.tan(a)-Math.sin(la*R)*Math.cos(d))/R+360)%360};
+const hicri=()=>{try{return new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:yerim().tz}).format(new Date()).replace(/ (AH|H|Hicri)\.?$/i,'')}catch{return''}};
+const ZIKIR=[['سُبْحَانَ ٱللَّهِ','Sübhânallah'],['ٱلْحَمْدُ لِلَّهِ','Elhamdülillah'],['ٱللَّهُ أَكْبَرُ','Allâhü ekber']];
+let pusKap=null;
+/* 30 günlük vakitleri alarmlı takvim dosyası yapar: uygulama kapalıyken hatırlatmanın tek yolu */
+function takvim(){const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),e=[],sm=z(new Date()),{y}=yerim();
+ for(let g=0;g<30;g++){const{d,v}=gunVakti(g);v.forEach((x,i)=>{if(i===1||!x[1]||x[1]<new Date())return;const ad=x[0]==='İmsak'?'İmsak vakti':x[0]+' ezanı';
+  e.push('BEGIN:VEVENT','UID:ezan-'+[d.getFullYear(),d.getMonth()+1,d.getDate(),i].join('-')+'@kuran-ogreniyorum','DTSTAMP:'+sm,'DTSTART:'+z(x[1]),'DURATION:PT5M','SUMMARY:'+ad,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ad,'TRIGGER:PT0M','END:VALARM','END:VEVENT')})}
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kuran Ogreniyorum//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Ezan vakitleri '+y[0],...e,'END:VCALENDAR',''].join('\r\n')}
+async function takvimVer(){const f=new File([takvim()],'ezan-vakitleri.ics',{type:'text/calendar'});
+ if(navigator.standalone&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);toast('Takvim dosyası indi. Dosyayı açıp takvimine ekle.')}
+function vakitSayfa(){const{y,tz}=yerim(),secili=y[0],q=kible(y[1],y[2]);bas('Vakitler',hicri());
+ $('#ana').innerHTML=`<div class="kart vakit" id="vakit" style="margin-top:4px"><div class="ust"><h2></h2><select id="il" aria-label="Şehir seç"><option value="konum">Konumum</option>${ILLER.map(x=>`<option ${x[0]===secili?'selected':''}>${x[0]}</option>`).join('')}</select></div><dl></dl><p>Diyanet ölçülerine göre hesaplanır, birkaç dakika fark olabilir.</p>
+ <div class="ezan"><b>Uygulama açıkken vakti girince ezan oku</b><button class="anahtar" id="ez" role="switch" aria-checked="${!!S.ezan}" aria-label="Ezan sesi"></button></div></div>
+ <div class="sira" style="margin-top:12px"><button class="btn" id="ezdin" style="flex:1">${ik('cal')}Ezanı dinle</button><button class="btn" id="tak" style="flex:1">Takvime ekle</button></div>
+ <p class="soluk" style="margin-top:8px;font-size:16px">“Takvime ekle” 30 günün vakitlerini telefon takvimine alarmlı ekler; uygulama kapalıyken de haber verir.</p>
+ <section class="kart"><h3>30 günlük vakitler</h3><table class="tablo"><thead><tr><th>Gün</th>${['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody></tbody></table><button class="btn" id="hep" style="width:100%;margin-top:12px">Tümünü göster</button></section>
+ <section class="kart" style="text-align:center"><h3>Kıble</h3><p><span id="kyaz">Kuzeyden saat yönünde ${Math.round(q)}°</span></p><svg class="pusula" viewBox="-115 -115 230 230" role="img" aria-label="Kıble ${Math.round(q)} derece"><g id="kad"><circle r="106" fill="none" stroke="var(--altin)" stroke-width="2"/>${Array.from({length:36},(_,i)=>`<path d="M0-106V${i%9?-99:-92}" stroke="var(--soluk)" stroke-width="1.500" transform="rotate(${i*10})"/>`).join('')}${['K','D','G','B'].map((h,i)=>{const t=i*Math.PI/2;return`<text x="${80*Math.sin(t)}" y="${6-80*Math.cos(t)}">${h}</text>`}).join('')}<g transform="rotate(${q})"><path d="M0-66L13 14 0 5-13 14z" fill="var(--c-gunne)"/><rect x="-9" y="-88" width="18" height="18" rx="2" fill="var(--ink)"/><path d="M-9-82H9" stroke="var(--altin)" stroke-width="2.500"/></g></g></svg><button class="btn ana" id="pus">Pusulayı aç</button></section>
+ <section class="kart" style="text-align:center"><h3>Zikirmatik</h3><button class="zik" id="zik"><span class="ar"></span><b></b><span></span></button><p class="soluk">Her biri 33 kez; dolunca sıradakine geçer.</p><button class="btn" id="zsif" style="margin-top:10px">Sıfırla</button></section>`;
+ const tab=n=>{$('.tablo tbody').innerHTML=Array.from({length:n},(_,k)=>{const{d,v}=gunVakti(k);return`<tr class="${k?'':'bugun'}"><td>${d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</td>${v.map(x=>`<td>${saatYaz(x[1],tz)}</td>`).join('')}</tr>`}).join('')};tab(7);
+ $('#hep').onclick=e=>{tab(30);e.target.hidden=true};
+ $('#ezdin').onclick=ezanCal;$('#tak').onclick=takvimVer;
+ $('#ez').onclick=e=>{S.ezan=S.ezan?0:1;kaydet();e.target.setAttribute('aria-checked',!!S.ezan);toast(S.ezan?'Vakit girince, uygulama ekranda açıksa ezan okunacak.':'Ezan sesi kapatıldı.')};
+ const ziy=()=>{const z=ZIKIR[S.z.i];$('#zik .ar').textContent=z[0];$('#zik b').textContent=S.z.n;$('#zik span:last-child').textContent=z[1]};ziy();
+ $('#zik').onclick=()=>{let{i,n}=S.z,t=15;if(++n>33){n=1;i=(i+1)%3}if(n===33){t=[80,60,80];if(i===2)toast('Tesbihat tamamlandı. Allah kabul etsin.')}S.z={i,n};kaydet();try{navigator.vibrate&&navigator.vibrate(t)}catch{}ziy()};
+ $('#zsif').onclick=()=>{S.z={i:0,n:0};kaydet();ziy()};
+ $('#pus').onclick=async()=>{const D=window.DeviceOrientationEvent;let geldi=false;
+  try{if(D&&D.requestPermission&&await D.requestPermission()!=='granted'){toast('Pusula izni verilmedi.');return}}catch{toast('Pusula açılamadı.');return}
+  if(pusKap)pusKap();const sap=y[1]>35&&y[1]<43&&y[2]>25&&y[2]<45?6:0; /* Türkiye'de manyetik sapma ~6° doğu */
+  const f=e=>{let b=e.webkitCompassHeading;if(b==null){if(!e.absolute||e.alpha==null)return;b=360-e.alpha+((screen.orientation&&screen.orientation.angle)||0)}geldi=true;b=(b+sap+360)%360;const g=$('#kad');if(!g){pusKap&&pusKap();return}
+   g.setAttribute('transform',`rotate(${-b})`);const fark=(q-b+540)%360-180;$('#kyaz').textContent=Math.abs(fark)<5?'Kıbleye dönüksün':`${Math.abs(Math.round(fark))}° ${fark>0?'sağa':'sola'} dön`};
+  addEventListener('deviceorientationabsolute',f);addEventListener('deviceorientation',f);pusKap=()=>{removeEventListener('deviceorientationabsolute',f);removeEventListener('deviceorientation',f);pusKap=null};
+  setTimeout(()=>{if(!geldi)toast('Bu cihazda pusula yok. Kadrandaki dereceyi kullanabilirsin.');else toast('Telefonu yere paralel tut, metal eşyalardan uzak dur.')},1500)};
+ const il=$('#il');if(secili==='Konumum')il.value='konum';
+ il.onchange=()=>{if(il.value!=='konum'){const x=ILLER.find(x=>x[0]===il.value);S.yer=x;kaydet();vakitSayfa();return}
+  const eski=()=>{il.value=S.yer&&S.yer[0]!=='Konumum'?S.yer[0]:S.yer?'konum':'İstanbul';toast('Konum alınamadı. Listeden şehrini seçebilirsin.')};
+  if(!navigator.geolocation)return eski();navigator.geolocation.getCurrentPosition(p=>{S.yer=['Konumum',+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];kaydet();if($('#vakit'))vakitSayfa()},eski,{timeout:12e3,maximumAge:36e5})};
+ vakitKart()}
+
+function ciz(){if(pusKap)pusKap();durdur();const h=location.hash.slice(1)||'ilerleme',[a,b,c]=h.split('-'),n=+b;let t=a;
+ if(a==='harf'&&HARF[n-1]){harf(n);t='elifba'}else if(a==='sure'&&sureBul(n)){sure(n);t='sureler'}else if(a==='sayfa'&&n>=1&&n<=604){sayfaAc(n,+c);t='kuran'}else if(a==='kuran')kuran();else if(a==='vakitler')vakitSayfa();else if(a==='elifba')elifba();else if(a==='tecvid')tecvid();else if(a==='sureler')sureler();else{ilerleme();t='ilerleme'}
  $$('#nav button').forEach(x=>x.dataset.git===t?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',ciz);ciz();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
