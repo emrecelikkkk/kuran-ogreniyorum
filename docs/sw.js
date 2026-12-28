@@ -1,9 +1,9 @@
-const V='kuran-e48b44be43',F=['./','index.html','kuran.json','zaman.json','ezan.mp3','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='kuran-848f784f71',F=['./','index.html','namaz.html','kuran.json','zaman.json','ezan.mp3','manifest.webmanifest','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 // "kuran-ses" (dinlenen tilavetler) sürüm değişince silinmez. Aynı alan adındaki başka uygulamalara dokunma.
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^kuran-[0-9a-f]{10}$/.test(x)&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put('index.html',c)))}return r}).catch(()=>caches.match('index.html')));return}
+  if(e.request.mode==='navigate'){const s=u.pathname.endsWith('/namaz.html')?'namaz.html':'index.html';e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(s,c)))}return r}).catch(()=>caches.match(s)));return}
   e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
